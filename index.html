@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensure — Quantity takeoffs, measured to the sheet</title>
+<meta name="description" content="Fixed-price construction quantity takeoffs from your plan set, delivered in 48 hours. Every quantity tied to the sheet and dimension it came from. What the drawings cannot establish is named, never guessed.">
+<meta property="og:title" content="Mensure — Quantity takeoffs, measured to the sheet">
+<meta property="og:description" content="Fixed-price takeoffs in 48 hours. Every quantity traceable. Unknowns named, never guessed.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d10'/%3E%3Cpath d='M8 22V10l8 7 8-7v12' stroke='%237cf3c8' stroke-width='2.2' fill='none' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12161b; --panel-2:#171c23; --line:#232a33;
+    --ink:#eef2f6; --muted:#96a1ae; --dim:#6d7986;
+    --accent:#7cf3c8; --accent-dim:#2f6f5b; --warn:#ffcf70;
+    --r:14px; --max:1120px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+       -webkit-font-smoothing:antialiased;line-height:1.55;font-size:16px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  header{position:sticky;top:0;z-index:50;background:rgba(11,13,16,.82);
+         backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:.14em;font-size:14px}
+  .brand svg{width:26px;height:26px;flex:0 0 auto}
+  .navlinks{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+  .navlinks a:hover{color:var(--ink)}
+  .navcta{border:1px solid var(--line);padding:9px 16px;border-radius:9px;font-size:13.5px;color:var(--ink)}
+  .navcta:hover{border-color:var(--accent-dim);color:var(--accent)}
+  @media(max-width:820px){.navlinks{display:none}}
+
+  .hero{padding:92px 0 76px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  .hero:before{content:"";position:absolute;inset:-40% 30% 40% -10%;
+    background:radial-gradient(closest-side,rgba(124,243,200,.10),transparent 70%);pointer-events:none}
+  .eyebrow{font:600 12px/1 var(--mono);letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
+  h1{font-size:clamp(36px,4.6vw,56px);line-height:1.06;letter-spacing:-.021em;margin:18px 0 0;font-weight:640;max-width:21ch}
+  .artifact{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+            box-shadow:0 30px 70px -30px rgba(0,0,0,.85)}
+  .artifact table{table-layout:fixed}
+  .artifact th:nth-child(1),.artifact td:nth-child(1){width:46%}
+  .artifact th:nth-child(2),.artifact td:nth-child(2){width:30%}
+  .artifact th:nth-child(3),.artifact td:nth-child(3){width:24%}
+  .artifact .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--panel-2);
+                 border-bottom:1px solid var(--line);font:600 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--dim)}
+  .artifact .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.8}
+  .artifact table{font-size:12.5px}
+  .artifact th,.artifact td{padding:9px 14px}
+  .artifact .foot{display:flex;justify-content:space-between;padding:11px 14px;border-top:1px solid var(--line);
+                  font:600 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.08em}
+  .artifact .ok{color:var(--accent)}
+  .lede{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:56ch;margin:26px 0 0}
+  .cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:11px;font-weight:600;font-size:15px}
+  .btn-primary{background:var(--accent);color:#06231b}
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent-dim)}
+  .under{color:var(--dim);font-size:13.5px;margin-top:16px;font-family:var(--mono)}
+
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+         border-bottom:1px solid var(--line)}
+  .strip div{background:var(--bg);padding:22px 26px}
+  .strip b{display:block;font-size:22px;letter-spacing:-.01em}
+  .strip span{color:var(--dim);font-size:12.5px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+  @media(max-width:760px){.strip{grid-template-columns:repeat(2,1fr)}}
+
+  section{padding:86px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(27px,3.4vw,38px);letter-spacing:-.02em;margin:0 0 14px;font-weight:660}
+  .sub{color:var(--muted);max-width:62ch;margin:0 0 44px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.grid3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+  .card h3{margin:0 0 8px;font-size:16.5px;letter-spacing:-.005em}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .num{font:600 12px/1 var(--mono);color:var(--accent);letter-spacing:.2em;margin-bottom:14px;display:block}
+
+  .deliver{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+  @media(max-width:900px){.deliver{grid-template-columns:1fr}}
+  ul.checks{list-style:none;padding:0;margin:0}
+  ul.checks li{padding:13px 0 13px 34px;border-bottom:1px solid var(--line);position:relative;color:var(--muted);font-size:15px}
+  ul.checks li:last-child{border-bottom:0}
+  ul.checks li:before{content:"";position:absolute;left:0;top:19px;width:15px;height:9px;
+    border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+  .sample{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .sample header{position:static;background:var(--panel);border-bottom:1px solid var(--line);
+                 padding:13px 18px;font:600 11.5px/1 var(--mono);letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:11px 18px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:600;font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-family:var(--mono)}
+  td:last-child,th:last-child{text-align:right;font-family:var(--mono)}
+  tr:last-child td{border-bottom:0}
+  .flag{color:var(--warn);white-space:nowrap}
+  .sample .note{padding:13px 18px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line)}
+
+  .price{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.price{grid-template-columns:1fr}}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+  .plan.featured{border-color:var(--accent-dim);background:linear-gradient(180deg,#141b1c 0%,var(--panel) 62%)}
+  .plan h3{margin:0 0 4px;font-size:15px;letter-spacing:.02em}
+  .plan .amt{font-size:38px;letter-spacing:-.03em;margin:14px 0 2px;font-weight:680}
+  .plan .amt small{font-size:14px;color:var(--dim);font-weight:500;letter-spacing:0}
+  .plan p{color:var(--muted);font-size:14px;margin:10px 0 20px}
+  .plan ul{list-style:none;padding:0;margin:0 0 24px;font-size:14px;color:var(--muted)}
+  .plan ul li{padding:7px 0 7px 22px;position:relative}
+  .plan ul li:before{content:"·";position:absolute;left:6px;color:var(--accent);font-weight:700}
+  .plan .btn{margin-top:auto;justify-content:center}
+
+  .quote{border-left:2px solid var(--accent);padding:6px 0 6px 22px;color:var(--muted);font-size:15.5px;max-width:70ch}
+
+  footer{padding:64px 0 48px;color:var(--dim);font-size:13.5px}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+  @media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr}}
+  footer h4{color:var(--muted);font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px}
+  footer a{display:block;padding:5px 0;color:var(--dim)}
+  footer a:hover{color:var(--ink)}
+  .legal{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+         display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12.5px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><nav>
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#12161b"/><path d="M8 22V10l8 7 8-7v12" stroke="#7cf3c8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    MENSURE
+  </a>
+  <div class="navlinks">
+    <a href="#how">How it works</a>
+    <a href="#deliverable">The deliverable</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#who">Who we work with</a>
+  </div>
+  <a class="navcta" href="#pricing">Start a takeoff</a>
+</nav></div></header>
+
+<main id="top">
+
+  <div class="hero"><div class="wrap"><div class="hero-grid">
+   <div>
+    <div class="eyebrow">Construction quantity takeoffs</div>
+    <h1>Measured to the sheet. Never guessed.</h1>
+    <p class="lede">Send the plan set. Receive a quantity takeoff in 48 hours, priced before we start —
+      every quantity tied to the sheet and dimension it came from, and every item the drawings cannot
+      establish named in the open instead of filled with an assumption.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#pricing">Start a takeoff</a>
+      <a class="btn btn-ghost" href="#deliverable">See the deliverable</a>
+    </div>
+    <p class="under">Fixed price · 48 h · paid after delivery · no retainer</p>
+   </div>
+   <div class="artifact">
+     <div class="bar"><span class="dot"></span> TAKEOFF · 7570 MOLSON · DIV 03</div>
+     <table>
+       <thead><tr><th>Item</th><th>Source</th><th>Qty</th></tr></thead>
+       <tbody>
+         <tr><td>Footing F1, 900×900</td><td>A-101</td><td>18.4 m³</td></tr>
+         <tr><td>Slab on grade, 200 mm</td><td>A-101, dim.1</td><td>142.8 m³</td></tr>
+         <tr><td>Partition P3</td><td>A-201</td><td>318.4 m²</td></tr>
+         <tr><td>Roof membrane</td><td>A-301</td><td>612.0 m²</td></tr>
+         <tr><td class="flag">Structural connections</td><td class="flag">S-series</td><td class="flag">not established</td></tr>
+       </tbody>
+     </table>
+     <div class="foot"><span class="ok">12 quantities traced</span><span>1 gap named · 0 guessed</span></div>
+   </div>
+  </div></div></div>
+
+  <div class="strip">
+    <div><b>48 h</b><span>Delivery</span></div>
+    <div><b>1 page</b><span>Per quantity, traced</span></div>
+    <div><b>0 guesses</b><span>Unknowns named</span></div>
+    <div><b>Fixed</b><span>Price, agreed first</span></div>
+  </div>
+
+  <section id="how"><div class="wrap">
+    <h2>Three steps, no meetings</h2>
+    <p class="sub">Estimating time is bid time. Nothing here requires a call, a demo or an account.</p>
+    <div class="grid3">
+      <div class="card"><span class="num">01</span><h3>Send the plans</h3>
+        <p>Upload the plan set, the specification and any addenda. A download link in an email is enough. We confirm scope and price in writing before starting.</p></div>
+      <div class="card"><span class="num">02</span><h3>We measure</h3>
+        <p>Each quantity is taken from a named sheet and dimension. Divisions are recorded as you bid them, waste included where you specify it, totals cross-footed to the cent.</p></div>
+      <div class="card"><span class="num">03</span><h3>You receive the sheet</h3>
+        <p>A spreadsheet you can price into, and a PDF that states every source, every assumption and every item the drawings do not resolve — with what is needed to resolve it.</p></div>
+    </div>
+  </div></section>
+
+  <section id="deliverable"><div class="wrap">
+    <h2>What arrives</h2>
+    <p class="sub">Not a summary. A working takeoff you can hand to a pricing desk or attach to a bid.</p>
+    <div class="deliver">
+      <ul class="checks">
+        <li>Every line tied to the sheet number and the dimension it was read from</li>
+        <li>Divisions as you bid them, with waste and unit conversions stated</li>
+        <li>Totals that cross-foot — the arithmetic is checked, not assumed</li>
+        <li>An explicit list of what the drawings do not establish, and what would</li>
+        <li>Assumptions written down in the document, not carried silently</li>
+        <li>Delivered as spreadsheet and PDF, in your language</li>
+      </ul>
+      <div class="sample">
+        <header>Sample · takeoff structure</header>
+        <table>
+          <thead><tr><th>Item</th><th>Source</th><th>Qty</th></tr></thead>
+          <tbody>
+            <tr><td>Concrete slab on grade</td><td>A-101, dim. 1</td><td>142.8 m³</td></tr>
+            <tr><td>Interior partition, type P3</td><td>A-201, leg.</td><td>318.4 m²</td></tr>
+            <tr><td>Roof membrane</td><td>A-301</td><td>612.0 m²</td></tr>
+            <tr><td class="flag">Structural connections</td><td class="flag">S-series</td><td class="flag">not established</td></tr>
+          </tbody>
+        </table>
+        <div class="note">Illustrative structure. Yours carries real sheet references, and every unresolved
+          item appears this way rather than as a number we invented.</div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="pricing"><div class="wrap">
+    <h2>Fixed price, agreed before we start</h2>
+    <p class="sub">Scoped to the drawings you send. No hourly billing, no surprise line items, paid after delivery.</p>
+    <div class="price">
+      <div class="plan">
+        <h3>SINGLE TRADE</h3>
+        <div class="amt">$250 <small>CAD</small></div>
+        <p>One division, one scope, one decision.</p>
+        <ul><li>One trade measured end to end</li><li>Source-tied quantities</li><li>Unknowns named</li><li>48-hour delivery</li></ul>
+        <a class="btn btn-ghost" href="#contact">Start</a>
+      </div>
+      <div class="plan featured">
+        <h3>FULL TAKEOFF</h3>
+        <div class="amt">$600 <small>CAD</small></div>
+        <p>The whole set, ready for a pricing desk.</p>
+        <ul><li>All divisions in the plan set</li><li>Cross-footed totals</li><li>Assumptions register</li><li>48-hour delivery</li><li>One revision round included</li></ul>
+        <a class="btn btn-primary" href="#contact">Start</a>
+      </div>
+      <div class="plan">
+        <h3>PARTIAL</h3>
+        <div class="amt">$150 <small>CAD</small></div>
+        <p>What the drawings establish, and what they don't.</p>
+        <ul><li>Measured from the sheets available</li><li>Gaps listed for the owners</li><li>Honest scope, no filler</li><li>3 business days</li></ul>
+        <a class="btn btn-ghost" href="#contact">Start</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="who"><div class="wrap">
+    <h2>Who this is for</h2>
+    <p class="sub">General contractors and trade subcontractors preparing a bid, owners comparing
+      tenders, and teams whose estimating desk is the bottleneck.</p>
+    <div class="grid3">
+      <div class="card"><h3>Bidding contractors</h3><p>You have a closing date and no time. The takeoff lands before you price, with the gaps visible so you do not bid blind.</p></div>
+      <div class="card"><h3>Small estimating desks</h3><p>Overflow capacity by the job, not by the hire. Same format every time, so your pricing template keeps working.</p></div>
+      <div class="card"><h3>Owners and architects</h3><p>A second, independent measure before the tender goes out — and a plain list of what the drawings fail to specify.</p></div>
+    </div>
+    <p class="quote" style="margin-top:44px">We will tell you when a set cannot support a reliable takeoff, and what
+      to request. A refusal costs you nothing; a guessed quantity costs you the margin.</p>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <h2>Start with the plan set</h2>
+    <p class="sub">Email the plans or a download link. You receive a fixed price and a delivery date
+      before any work begins.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:support@olcontrol.com?subject=Takeoff%20request">support@olcontrol.com</a>
+      <a class="btn btn-ghost" href="#pricing">Pricing</a>
+    </div>
+    <p class="under">Mensure is the measurement division of OL — Optimization and Logistics · Montréal, Canada · serving clients worldwide</p>
+  </div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="brand" style="margin-bottom:14px">
+        <svg viewBox="0 0 32 32" aria-hidden="true" width="24" height="24"><rect width="32" height="32" rx="7" fill="#12161b"/><path d="M8 22V10l8 7 8-7v12" stroke="#7cf3c8" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        MENSURE
+      </div>
+      <p style="max-width:34ch;margin:0">Quantity takeoffs, measured to the sheet. A division of OL — Optimization and Logistics.</p>
+    </div>
+    <div><h4>Service</h4><a href="#how">How it works</a><a href="#deliverable">The deliverable</a><a href="#pricing">Pricing</a></div>
+    <div><h4>Company</h4><a href="#who">Who we work with</a><a href="mailto:support@olcontrol.com">Contact</a></div>
+    <div><h4>Legal</h4><a href="#terms">Terms of service</a><a href="#privacy">Privacy</a></div>
+  </div>
+  <div class="legal">
+    <span>© <span id="yr">2026</span> OL — Optimization and Logistics · NEQ 2270669312 · TPS 81902 9992 RT0001 · TVQ 4024451921 TQ0002</span>
+    <span>Montréal, Canada — working worldwide</span>
+  </div>
+</div></footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
