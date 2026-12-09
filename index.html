@@ -100,8 +100,9 @@
   .flag{color:var(--warn);white-space:nowrap}
   .sample .note{padding:13px 18px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line)}
 
-  .price{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  @media(max-width:900px){.price{grid-template-columns:1fr}}
+  .price{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:1100px){.price{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:700px){.price{grid-template-columns:1fr}}
   .plan{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
   .plan.featured{border-color:var(--accent-dim);background:linear-gradient(180deg,#141b1c 0%,var(--panel) 62%)}
   .plan h3{margin:0 0 4px;font-size:15px;letter-spacing:.02em}
@@ -222,8 +223,15 @@
 
   <section id="pricing"><div class="wrap">
     <h2>Fixed price, agreed before we start</h2>
-    <p class="sub">Scoped to the drawings you send. No hourly billing, no surprise line items, paid after delivery.</p>
+    <p class="sub">Start at the door for $49 — or judge us first: we measure one division of your own tender and send that fragment before you pay anything.</p>
     <div class="price">
+      <div class="plan featured">
+        <h3>FIRST TAKEOFF · the door</h3>
+        <div class="amt">$49 <small>CAD</small></div>
+        <p>One division, on your own live tender — and you see a real fragment before you pay.</p>
+        <ul><li>We measure one division of your project first</li><li>You receive that fragment free, to judge</li><li>Pay $49 only if it is right</li><li>48-hour delivery</li></ul>
+        <a class="btn btn-primary" href="#contact">Measure my tender first</a>
+      </div>
       <div class="plan">
         <h3>SINGLE TRADE</h3>
         <div class="amt">$250 <small>CAD</small></div>
@@ -231,7 +239,7 @@
         <ul><li>One trade measured end to end</li><li>Source-tied quantities</li><li>Unknowns named</li><li>48-hour delivery</li></ul>
         <a class="btn btn-ghost" href="#contact">Start</a>
       </div>
-      <div class="plan featured">
+      <div class="plan">
         <h3>FULL TAKEOFF</h3>
         <div class="amt">$600 <small>CAD</small></div>
         <p>The whole set, ready for a pricing desk.</p>
